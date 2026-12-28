@@ -1,6 +1,6 @@
 % vim: set ft=tex tabstop=4 shiftwidth=4 noexpandtab:
 
-\input{../../include/latex/tikz/header-light.tex}
+\input{../../include/latex/tikz/header.tex}
 
 % opening %{{{1
 
@@ -28,6 +28,9 @@
 
 	\foreach \i in {1,...,\numsides}
 		\coordinate (P_\i) at (\ang{\i}:\radius);
+
+	\coordinate (X) at (-\extradius,0);
+	\coordinate (Y) at (\extradius,0);
 
 % intersections %{{{1
 
@@ -66,9 +69,11 @@
 
 % segments, sides, lines %{{{1
 
-	%\draw (A) -- (B);
+	\draw (P_1) \foreach \i in {2,...,\numsides} { -- (P_\i) } -- cycle;
 
-	%\draw (A) -- (B) -- (C) -- cycle;
+	\draw (P_1) -- (P_5) ;
+	\draw[dashed] (X) -- (P_1) ;
+	\draw[dashed] (P_5) -- (Y) ;
 
 % circles %{{{1
 
@@ -76,17 +81,25 @@
 
 % circular arcs %{{{2
 
-	%\draw (A) ++(\ang:\radius) arc (\ang:\gle:\radius);
+	\draw (P_1) ++(-100:\radius) arc (-100:100:\radius);
+	\draw (P_5) ++(80:\radius) arc (80:280:\radius);
 
 % points, dots, vertices labels %{{{1
 
-	%\node[below] at (A) {$A$};
-	%\node[below] at (B) {$B$};
-	%\node[above] at (C) {$C$};
+	\node[anchor=south east] at ($ (O) + (180:2pt) $) {$O$};
+
+	\node[above left] at (P_1) {$P_1$};
+	\node[anchor=north east] at ($ (P_2) - (90:2pt) $) {$P_2$};
+	\node[anchor=north] at ($ (P_3) - (90:3pt) $) {$P_3$};
+	\node[anchor=north west] at ($ (P_4) - (90:3pt) $) {$P_4$};
+	\node[above right] at (P_5) {$P_5$};
+	\node[anchor=south west] at ($ (P_6) + (90:3pt) $) {$P_6$};
+	\node[anchor=south] at ($ (P_7) + (90:3pt) $) {$P_7$};
+	\node[anchor=south east] at ($ (P_8) + (90:3pt) $) {$P_8$};
 
 % segments, sides, lines labels %{{{1
 
-	%\node[above] at ($ (A)!0.5!(B) $) {$d$};
+	\node[above] at ($ (X)!0.3!(P_1) $) {$d$};
 
 % segments, sides, lines marks %{{{1
 
@@ -95,7 +108,9 @@
 
 % circles labels %{{{1
 
-	%\node at ($ (O) + (45:\radius + 0.3) $) {$\mathscr{C}$};
+	\node at ($ (O) + (30:\radius + 0.3) $) {$\mathscr{C}$};
+	\node at ($ (P_1) + (90:\radius + 0.3) $) {$\mathscr{C}_1$};
+	\node at ($ (P_5) + (90:\radius + 0.3) $) {$\mathscr{C}_2$};
 
 % circular arcs labels %{{{2
 

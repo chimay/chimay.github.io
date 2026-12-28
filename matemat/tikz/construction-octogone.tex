@@ -18,7 +18,7 @@
 		for \i in {1,...,\numsides} {
 			\ang{\i} = \rotation + 360 / \numsidesfloat * (\i-1) ;
 		};
-		\extratio = 1.7 ;
+		\extratio = 1.5 ;
 		\extradius = \extratio * \radius ;
 	}
 
@@ -29,8 +29,11 @@
 	\foreach \i in {1,...,\numsides}
 		\coordinate (P_\i) at (\ang{\i}:\radius);
 
-	\coordinate (X) at (-\extradius,0);
-	\coordinate (Y) at (\extradius,0);
+	\coordinate (DX) at (-\extradius,0);
+	\coordinate (DY) at (\extradius,0);
+
+	\coordinate (PX) at (0,-\extradius);
+	\coordinate (PY) at (0,\extradius);
 
 % intersections %{{{1
 
@@ -72,8 +75,12 @@
 	\draw (P_1) \foreach \i in {2,...,\numsides} { -- (P_\i) } -- cycle;
 
 	\draw (P_1) -- (P_5) ;
-	\draw[dashed] (X) -- (P_1) ;
-	\draw[dashed] (P_5) -- (Y) ;
+	\draw[dashed] (DX) -- (P_1) ;
+	\draw[dashed] (P_5) -- (DY) ;
+
+	\draw (P_3) -- (P_7) ;
+	\draw[dashed] (PX) -- (P_3) ;
+	\draw[dashed] (P_7) -- (PY) ;
 
 % circles %{{{1
 
@@ -90,16 +97,17 @@
 
 	\node[above left] at (P_1) {$P_1$};
 	\node[anchor=north east] at ($ (P_2) - (90:2pt) $) {$P_2$};
-	\node[anchor=north] at ($ (P_3) - (90:3pt) $) {$P_3$};
+	\node[anchor=north east] at ($ (P_3) - (90:3pt) $) {$P_3$};
 	\node[anchor=north west] at ($ (P_4) - (90:3pt) $) {$P_4$};
 	\node[above right] at (P_5) {$P_5$};
 	\node[anchor=south west] at ($ (P_6) + (90:3pt) $) {$P_6$};
-	\node[anchor=south] at ($ (P_7) + (90:3pt) $) {$P_7$};
+	\node[anchor=south east] at ($ (P_7) + (90:3pt) $) {$P_7$};
 	\node[anchor=south east] at ($ (P_8) + (90:3pt) $) {$P_8$};
 
 % segments, sides, lines labels %{{{1
 
-	\node[above] at ($ (X)!0.3!(P_1) $) {$d$};
+	\node[above] at ($ (DX)!0.3!(P_1) $) {$d$};
+	\node[left] at ($ (PY)!0.3!(P_7) $) {$p$};
 
 % segments, sides, lines marks %{{{1
 

@@ -18,7 +18,7 @@
 		for \i in {1,...,\numsides} {
 			\ang{\i} = \rotation + 360 / \numsidesfloat * (\i-1) ;
 		};
-		\extratio = 1.5 ;
+		\extratio = 1.7 ;
 		\extradius = \extratio * \radius ;
 	}
 
@@ -35,25 +35,37 @@
 	\coordinate (PX) at (0,-\extradius);
 	\coordinate (PY) at (0,\extradius);
 
+	\coordinate (QX) at (45:-\extradius);
+	\coordinate (QY) at (45:\extradius);
+
+	\coordinate (RX) at (-45:-\extradius);
+	\coordinate (RY) at (-45:\extradius);
+
 % intersections %{{{1
 
-	%\begin{pgfinterruptboundingbox}
-		%\path[name path=line1] (A) -- (C);
-		%\path[name path=line2] (B) -- (D);
-		%\path[name intersections={of=line1 and line2, by=I}];
-	%\end{pgfinterruptboundingbox}
+	\begin{pgfinterruptboundingbox}
+		\path[name path=circleA] (P_1) circle (\radius);
+		\path[name path=circleC] (P_3) circle (\radius);
+		\path[name intersections={of=circleA and circleC, by={Z,I}}];
+	\end{pgfinterruptboundingbox}
 
-	%\begin{pgfinterruptboundingbox}
-		%\path[name path=line] (A) -- (B);
-		%\path[name path=circle] (C) circle (\radius);
-		%\path[name intersections={of=line and circle, by={I,J}}];
-	%\end{pgfinterruptboundingbox}
+	\begin{pgfinterruptboundingbox}
+		\path[name path=circleB] (P_5) circle (\radius);
+		\path[name path=circleC] (P_3) circle (\radius);
+		\path[name intersections={of=circleB and circleC, by={Z,J}}];
+	\end{pgfinterruptboundingbox}
 
-	%\begin{pgfinterruptboundingbox}
-		%\path[name path=circleA] (A) circle (\radius);
-		%\path[name path=circleB] (B) circle (\radius);
-		%\path[name intersections={of=circleA and circleB, by={I,J}}];
-	%\end{pgfinterruptboundingbox}
+	\begin{pgfinterruptboundingbox}
+		\path[name path=circleB] (P_5) circle (\radius);
+		\path[name path=circleD] (P_7) circle (\radius);
+		\path[name intersections={of=circleB and circleD, by={K,Z}}];
+	\end{pgfinterruptboundingbox}
+
+	\begin{pgfinterruptboundingbox}
+		\path[name path=circleA] (P_1) circle (\radius);
+		\path[name path=circleD] (P_7) circle (\radius);
+		\path[name intersections={of=circleA and circleD, by={L,Z}}];
+	\end{pgfinterruptboundingbox}
 
 % distance %{{{1
 
@@ -70,17 +82,30 @@
 	\foreach \i in {1,...,\numsides}
 		\fill (P_\i) circle (0.4mm);
 
+	\fill (I) circle (0.4mm);
+	\fill (J) circle (0.4mm);
+	\fill (K) circle (0.4mm);
+	\fill (L) circle (0.4mm);
+
 % segments, sides, lines %{{{1
 
 	\draw (P_1) \foreach \i in {2,...,\numsides} { -- (P_\i) } -- cycle;
 
-	\draw (P_1) -- (P_5) ;
+	\draw[dashed] (P_1) -- (P_5) ;
 	\draw[dashed] (DX) -- (P_1) ;
 	\draw[dashed] (P_5) -- (DY) ;
 
-	\draw (P_3) -- (P_7) ;
+	\draw[dashed] (P_3) -- (P_7) ;
 	\draw[dashed] (PX) -- (P_3) ;
 	\draw[dashed] (P_7) -- (PY) ;
+
+	\draw[dashed] (P_2) -- (P_6) ;
+	\draw[dashed] (QX) -- (P_2) ;
+	\draw[dashed] (P_6) -- (QY) ;
+
+	\draw[dashed] (P_4) -- (P_8) ;
+	\draw[dashed] (RX) -- (P_4) ;
+	\draw[dashed] (P_8) -- (RY) ;
 
 % circles %{{{1
 
@@ -91,18 +116,26 @@
 	\draw (P_1) ++(-100:\radius) arc (-100:100:\radius);
 	\draw (P_5) ++(80:\radius) arc (80:280:\radius);
 
+	\draw (P_3) ++(-10:\radius) arc (-10:190:\radius);
+	\draw (P_7) ++(170:\radius) arc (170:370:\radius);
+
 % points, dots, vertices labels %{{{1
 
 	\node[anchor=south east] at ($ (O) + (180:2pt) $) {$O$};
 
 	\node[above left] at (P_1) {$P_1$};
-	\node[anchor=north east] at ($ (P_2) - (90:2pt) $) {$P_2$};
+	\node[anchor=north] at ($ (P_2) - (90:2pt) $) {$P_2$};
 	\node[anchor=north east] at ($ (P_3) - (90:3pt) $) {$P_3$};
-	\node[anchor=north west] at ($ (P_4) - (90:3pt) $) {$P_4$};
+	\node[anchor=north] at ($ (P_4) - (90:3pt) $) {$P_4$};
 	\node[above right] at (P_5) {$P_5$};
-	\node[anchor=south west] at ($ (P_6) + (90:3pt) $) {$P_6$};
+	\node[anchor=south] at ($ (P_6) + (90:3pt) $) {$P_6$};
 	\node[anchor=south east] at ($ (P_7) + (90:3pt) $) {$P_7$};
-	\node[anchor=south east] at ($ (P_8) + (90:3pt) $) {$P_8$};
+	\node[anchor=south] at ($ (P_8) + (90:3pt) $) {$P_8$};
+
+	\node[above left] at (I) {$I$};
+	\node[above right] at (J) {$J$};
+	\node[below right] at (K) {$K$};
+	\node[below left] at (L) {$L$};
 
 % segments, sides, lines labels %{{{1
 
@@ -116,9 +149,11 @@
 
 % circles labels %{{{1
 
-	\node at ($ (O) + (30:\radius + 0.3) $) {$\mathscr{C}$};
-	\node at ($ (P_1) + (90:\radius + 0.3) $) {$\mathscr{C}_1$};
-	\node at ($ (P_5) + (90:\radius + 0.3) $) {$\mathscr{C}_2$};
+	\node at ($ (O) + (20:\radius + 0.3) $) {$\mathscr{C}$};
+	\node at ($ (P_1) + (70:\radius + 0.3) $) {$\mathscr{C}_1$};
+	\node at ($ (P_5) + (110:\radius + 0.3) $) {$\mathscr{C}_2$};
+	\node at ($ (P_3) + (20:\radius + 0.3) $) {$\mathscr{C}_3$};
+	\node at ($ (P_7) + (-20:\radius + 0.3) $) {$\mathscr{C}_4$};
 
 % circular arcs labels %{{{2
 
@@ -131,7 +166,7 @@
 
 % right angles markers %{{{2
 
-	%\pic [draw, angle radius=7] {right angle = C--B--A};
+	\pic [draw, angle radius=7] {right angle = P_5--O--P_7};
 
 % closing %{{{1
 
